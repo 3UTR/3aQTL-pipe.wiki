@@ -63,9 +63,9 @@ R
 # use the following R function to install the latest susieR
 > remote::install_github("stephenslab/susieR")
 ```
-- [3aQTL_pipe](https://github.com/Xu-Dong/3aQTL_pipe)
+- [3aQTL_pipe](https://github.com/3UTR/3aQTL_pipe)
 ```
-git clone https://github.com/Xu-Dong/3aQTL_pipe.git
+git clone https://github.com/3UTR/3aQTL_pipe.git
 ```
 ## Quick Start
 
@@ -83,7 +83,7 @@ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 1. Download 3'aQTL_pipe and prepare required data files
 ```
 # -- 1. Use git to get a clone of 3'aQTL_pipe
-~$ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
+~$ git clone https://github.com/3UTR/3aQTL_pipe.git
 ~$ cd 3aQTL_pipe
 
 # -- 2. Move/copy the data in above table to 3aQTL_pipe 
