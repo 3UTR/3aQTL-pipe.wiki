@@ -188,6 +188,7 @@ ls # list the contents in current location,you will see a "3aQTL_pipe" directory
 > "3aQTL_pipe" contains all source codes of 3'aQTL pipeline
 
 3. Create a "sample_list.txt" and "vcf_list.txt" in "3aQTL_pipe" directory
+
 The two files contains samples and corresponding location of bam files, and location of vcf files,
 therefore they should be created after run a container.
 
