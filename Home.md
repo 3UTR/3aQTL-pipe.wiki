@@ -177,7 +177,8 @@ docker pull lilab123/3aqtl_pipe:miniv4 # “miniv4" denotes the tag info
 docker image ls # list all images including "lilab123/3aqtl_pipe:miniv4
 ``` 
 2. Run a docker container from the pulled docker image
-Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf", could be two sub directories within "bam_vcf").
+
+Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf", could be two sub directories within "bam_vcf") in local sever and mount this local directory to docker container (setted by option "-v").
 
 ```
 docker run -it --name="3aqtl_container" -v /local/path/to/bam_vcf:/home/bam_vcf lilab123/3aqtl_pipe:miniv4 /bin/bash
@@ -185,6 +186,7 @@ docker run -it --name="3aqtl_container" -v /local/path/to/bam_vcf:/home/bam_vcf 
 # the initial location of the container was set to /home and  directory
 ls # list the contents in current location,you will see a "3aQTL_pipe" directory and a "bam_vcf" directory
 ```
+*Users will see a "3aQTL_pipe" directory and a "bam_vcf" directory in the container. Change directory to workspace by "cd 3aQTL_pipe"*
 > "3aQTL_pipe" contains all source codes of 3'aQTL pipeline
 
 3. Create a "sample_list.txt" and "vcf_list.txt" in "3aQTL_pipe" directory
