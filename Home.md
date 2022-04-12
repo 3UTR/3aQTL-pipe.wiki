@@ -125,7 +125,7 @@ python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1 # repeat
 python ./src/DaPars2_Multi_Sample_Multi_Chr.py Dapars2_running_configure.txt chrList.txt # process all chromosomes in "chrList.txt"
 
 # 2.4 -- merge Dapars2 results on individual chromosomes into one
-Rscript ./src/merge_dapars2_res_by_chr.R Dapars2_out sample_list.txt chrList.txt # "Dapars2_out" is the prefix of Dapars2 output setting by "generate_configure_for_dapars2.py" in step 2.2
+Rscript ./src/merge_dapars2_res_by_chr.R Dapars2_out Dapars2 sample_list.txt chrList.txt # "Dapars2_out" is the prefix of Dapars2 output directory, "Dapars2" is the prefix of Dapars2 output file setted by "generate_configure_for_dapars2.py" in step 2.2
 
 
 # 2.5 -- prepare genotype matrix for Matrix-eQTL
