@@ -151,7 +151,7 @@ Rscript ./src/run_Matrix_eQTL.R 1e6 1e-2 1e-5
 Rscript ./src/QTL_plot.R "chr7_128640188_A_G_hg19" "NM_001347928.2|IRF5|chr7|+"
 
 # 3.0 -- prepare input for susieR
-bash ./src/prepare_finemapping_input.sh -e ./src -w 1000000 -q 0.05 
+bash ./src/prepare_finemapping_input.sh -w 1000000 -q 0.05 
 # 
 
 # 3.1 -- run susieR for fine-mapping
