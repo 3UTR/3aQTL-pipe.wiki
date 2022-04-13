@@ -148,7 +148,7 @@ Rscript ./src/run_Matrix_eQTL.R 1e6 1e-2 1e-5
 # the three parameters denote: window size; p value threshold for cis-3'aQTLs; p value threshold for trans-3'aQTLs
 
 # boxplot of a significant association in IRF5
-Rscript ./src/QTL_plot.R chr7_128640188_A_G_hg19 NM_001347928.2|IRF5|chr7|+
+Rscript ./src/QTL_plot.R "chr7_128640188_A_G_hg19" "NM_001347928.2|IRF5|chr7|+"
 
 # 3.0 -- prepare input for susieR
 bash ./src/prepare_finemapping_input.sh -e ./src -w 1000000 -q 0.05 
