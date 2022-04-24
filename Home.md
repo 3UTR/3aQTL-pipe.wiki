@@ -70,9 +70,9 @@ R
 # use the following R function to install the latest susieR
 > remote::install_github("stephenslab/susieR")
 ```
-- [3aQTL_pipe](https://github.com/3UTR/3aQTL_pipe)
+- [3aQTL_pipe](https://github.com/3UTR/3aQTL-pipe)
 ```
-git clone https://github.com/3UTR/3aQTL_pipe.git
+git clone https://github.com/3UTR/3aQTL-pipe.git
 ```
 ## Quick Start
 
@@ -89,8 +89,8 @@ git clone https://github.com/3UTR/3aQTL_pipe.git
 
 1. Download 3'aQTL_pipe and prepare required data files
 ```
-# -- 1. Use git to get a clone of 3'aQTL_pipe
-~$ git clone https://github.com/3UTR/3aQTL_pipe.git
+# -- 1. Use git to get a clone of 3aQTL-pipe
+~$ git clone https://github.com/3UTR/3aQTL-pipe.git
 ~$ cd 3aQTL_pipe
 
 # -- 2. Move/copy the data in above table to 3aQTL_pipe 
@@ -155,7 +155,7 @@ Rscript ./src/run_Matrix_eQTL.R 1e6 1e-2 1e-5
 # the three parameters denote: window size; p value threshold for cis-3'aQTLs; p value threshold for trans-3'aQTLs
 
 # boxplot of a significant association in IRF5
-Rscript ./src/QTL_plot.R "chr7_128640188_A_G_hg19" "NM_001347928.2|IRF5|chr7|+"
+Rscript ./src/QTL_plot.R "chr7_128640188_A_G" "NM_001347928.2|IRF5|chr7|+"
 
 # 3.0 -- prepare input for susieR
 bash ./src/prepare_finemapping_input.sh -w 1000000 -q 0.05 
@@ -172,7 +172,7 @@ Rscript ./src/merge_susieR_res.R ./FineMapping aGenes.loc_1000000.txt
 
 ## Docker image for 3aQTL_pipe
 We have built a docker image in name of "3aqtl_pipe" for the whole pipeline includes all source codes of scripts involved in this pipeline.
-The docker image "3aqtl_pipe" has been pushed into [Docker hub](https://hub.docker.com/r/lilab123/3aqtl_pipe/tags), users can pull down and run a new container from this image and use the pipeline through the created container. 
+The docker image "3aqtl_pipe" has been pushed into [Docker hub](https://hub.docker.com/r/3utr/3aqtl_pipe/tags), users can pull down and run a new container from this image and use the pipeline through the created container. 
 
 **Quick guide**
 
