@@ -180,15 +180,15 @@ The docker image "3aqtl_pipe" has been pushed into [Docker hub](https://hub.dock
 
 1. Pull down the docker image "3aqtl_pipe"
 ```
-docker pull lilab123/3aqtl_pipe:miniv4 # “miniv4" denotes the tag info
-docker image ls # list all images including "lilab123/3aqtl_pipe:miniv4
+docker pull 3utr/3aqtl_pipe:miniv4 # “miniv4" denotes the tag info
+docker image ls # list all images including "3utr/3aqtl_pipe:miniv4
 ``` 
 2. Run a docker container from the pulled docker image
 
 Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf", could be two sub directories within "bam_vcf") in local sever and mount this local directory to docker container (setted by option "-v").
 
 ```
-docker run -it --name="3aqtl_container" -v /local/path/to/bam_vcf:/home/bam_vcf lilab123/3aqtl_pipe:miniv4 /bin/bash
+docker run -it --name="3aqtl_container" -v /local/path/to/bam_vcf:/home/bam_vcf 3utr/3aqtl_pipe:miniv4 /bin/bash
 # -v option creates volume for directory in local host and it will be map to the directory in container "/home/bam_vcf" (will be created if not exits)
 # the initial location of the container was set to /home and  directory
 ls # list the contents in current location,you will see a "3aQTL_pipe" directory and a "bam_vcf" directory
