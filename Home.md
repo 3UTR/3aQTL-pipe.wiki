@@ -17,63 +17,38 @@ wget -i test_data_genotype.links.txt
 **NOTE:** Users reuse this pipeline in their own dataset should download correct version of reference genome consistent with their RNA-seq data.
 
 ### Prepare the environment
-**1. Download and install the following softwares or scripts**
+**1. Download and install python3**
 - [python3](https://repo.anaconda.com/archive/) 
 ```
 wget -c https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh
 bash Anaconda3-5.3.0-Linux-x86_64.sh
 ```
-- [R-3.6.3](https://cran.r-project.org/)
+**2. Download and install other tools with conda**
 ```
-conda install -c r r
-```
-- [r-dplyr](https://cran.r-project.org/)
-```
+conda install -c r r-base
 conda install -c conda-forge r-dplyr
-```
-- [bioconductor-impute](https://bioconductor.org/packages/release/bioc/html/impute.html)
-```
-conda install -c bioconda Bioconductor-impute
-```
-- [Dapars2](https://github.com/3UTR/DaPars2/archive/refs/heads/master.zip)
-```
-git clone https://github.com/3UTR/DaPars2.git
-```
-- [bedtools](https://github.com/arq5x/bedtools2/releases)
-```
-conda install -c bioconda bedtools
-```
-- [vcftools](https://github.com/vcftools/vcftools)
-```
-conda install -c bioconda vcftools
-```
-- [PLINK1.9](https://www.cog-genomics.org/plink/1.9/)
-```
-conda install -c bioconda plink=1.90
-```
-- [samtools](http://www.htslib.org/)
-```
-conda install -c bioconda samtools
-```
-- [PEER](https://github.com/downloads/PMBio/peer/R_peer_source_1.3.tgz)
-```
 conda install -c bioconda r-peer
-```
-- [Matrix-eQTL](https://cran.r-project.org/)
-```
+conda install -c bioconda Bioconductor-impute
 conda install -c bioconda matrixeqtl
+conda install -c bioconda bedtools
+conda install -c bioconda vcftools
+conda install -c bioconda samtools
+conda install -c bioconda plink=1.90
+
 ```
-- [SuSieR](https://cran.r-project.org/)
+**3. Install 3'aQTL-pipe**
+```
+git clone https://github.com/3UTR/3aQTL-pipe.git
+```
+**4. Install [SuSieR](https://cran.r-project.org/)**
 ```
 # start R
 R
 # use the following R function to install the latest susieR
 > remote::install_github("stephenslab/susieR")
 ```
-- [3aQTL_pipe](https://github.com/3UTR/3aQTL-pipe)
-```
-git clone https://github.com/3UTR/3aQTL-pipe.git
-```
+** Alternatively, Users can also use our pipeline through the prebuilt docker container, see the corresponding section below**
+
 ## Quick Start
 
 *Required data list before starting this pipe*
