@@ -14,7 +14,7 @@ wget -i test_data_genotype.links.txt
 
 * Refseq gene annotation file (hg19_refseq_whole_gene.bed) and refseq transcript id map to gene symbol (hg19_refseq_id_to_symbol.txt) both files can be downloaded from [UCSC table browser](https://genome.ucsc.edu/cgi-bin/hgTables).
 
-**NOTE:** The RNA-seq data used in current pipeline were aligned to human reference genome version 19 (hg19), users reuse this pipeline in their own dataset should download correct version of reference genome consistent with their RNA-seq data.
+**NOTE:** Users reuse this pipeline in their own dataset should download correct version of reference genome consistent with their RNA-seq data.
 
 ### Prepare the environment
 **1. Download and install the following softwares or scripts**
@@ -85,90 +85,92 @@ git clone https://github.com/3UTR/3aQTL-pipe.git
 | A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
 | ID mapping between Refseq ID and gene symbol| hg19_refseq_transcript2geneSymbol.txt |
 | A text file contains VCF file(s) | vcf_list.txt |
-| A tab-delimited text file contains known covariates, e.g. gender| known_covariates.txt |
+| A tab-delimited text file contains known covariates, e.g. gender (optional)| known_covariates.txt |
 
-1. Download 3'aQTL_pipe and prepare required data files
+### 1. Download 3'aQTL_pipe and prepare required data files
+
+#### -- 1. Use git to get a clone of 3aQTL-pipe
 ```
-# -- 1. Use git to get a clone of 3aQTL-pipe
-~$ git clone https://github.com/3UTR/3aQTL-pipe.git
-~$ cd 3aQTL_pipe
-
-# -- 2. Move/copy the data in above table to 3aQTL_pipe 
-If users want to test the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcf_list.txt" for the dataset according to the example files we provided in the github repository.
+git clone https://github.com/3UTR/3aQTL-pipe.git
+cd 3aQTL_pipe
+```
+#### -- 2. Move/copy the data in above table to 3aQTL_pipe 
+If users want to repeat the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcf_list.txt" for the dataset according to the example files we provided in the github repository.
 
 Note: the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
+
 For example:
+
 sample1_id  /path/to/bam/sample1_id.bam # change "/path/to/bam/" to the location where you put bam files
 
 /path/to/vcf/testdat.vcf # change "/path/to/vcf/" to the location where you put vcf files
-```
 
-2. Start the pipe
+
+### 2. Start the pipe
+
+#### 2.1  change directory to 3aQTL_pipe
 ```
-# 2.1 -- change directory to 3aQTL_pipe and check the required data files existing
 cd 3aQTL_pipe
-
-# 2.2 -- prepare input data for Dapars2
-bash ./src/bam2wig.sh sample_list.txt 8 
-# the second integer (8) denotes the number of threads will be used for parallel processing
-
-bash ./src/extract_sequencing_depth.sh sample_list.txt ./wig 8 wigFile_and_readDepth.txt
-# four parameters denote: a text file contains all samples and bam files, the location of bedgraph files, number of threads, output file
-
-python ./src/DaPars_Extract_Anno.py -b hg19_refseq_whole_gene.bed -s hg19_refseq_transcript2geneSymbol.txt -o refseq_3utr_annotation.bed
-
-cat refseq_3utr_annotation.bed | cut -f 1|sort|uniq |grep -v “MT” > chrList.txt 
-
-python ./src/generate_configure_for_Dapars2.py  \
---annotation_3utr refseq_3utr_annotation.bed \
---wigFile_depth wigFile_and_readDepth.txt \
---coverage_threshold 15 \
---threads 8
-
-# 2.3 -- run Dapars2 analysis on each chromosome
-python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1 # repeat this command with other chromosomes or do it parallelly
-
-# 2.3 -- alternatives: run Dapars2 analysis on all chromosomes 
-python ./src/DaPars2_Multi_Sample_Multi_Chr.py Dapars2_running_configure.txt chrList.txt # process all chromosomes in "chrList.txt"
-
-# 2.4 -- merge Dapars2 results on individual chromosomes into one
-Rscript ./src/merge_dapars2_res_by_chr.R Dapars2_out Dapars2 sample_list.txt chrList.txt # "Dapars2_out" is the prefix of Dapars2 output directory, "Dapars2" is the prefix of Dapars2 output file setted by "generate_configure_for_dapars2.py" in step 2.2
-
-
-# 2.5 -- prepare genotype matrix for Matrix-eQTL
-bash ./src/prepare_genotype_matrix_for_matrixEQTL.sh vcf_list.txt 0.05 sample_list.txt hg19 
-# "0.05" denotes the MAF cutoff for filtering common variants
-
-# 2.6 -- prepare phenotype matrix for Matrix-eQTL
-Rscript ./src/3UTR_impute_peer.R known_covariates.txt 5 
-# If no known covariates provided, use "NA" for the first parameter, the second parameter denotes the top N PCA components as covariates
-
-# 2.7 -- harmonize genotype matrix, phenotype matrix, and covariates matrix
-Rscript ./src/prepare_input_files_matrixeqtl.R
-
-# 2.8 -- prepare 3'UTR location file and SNP location file for Matrix-eQTL
-python ./src/extract_3UTR_location.py --dapars_res Dapars2_res.all_chromosomes.txt --output ./Matrix_eQTL/3UTR_location.txt
-python ./src/extract_SNP_location.py --genotype_bed ./Matrix_eQTL/genotype_matrix.bed --output ./Matrix_eQTL/snp_location.txt
-
-# 2.9 -- run Matrix-eQTL to mapping associations between common genetic variants and APA 
-Rscript ./src/run_Matrix_eQTL.R 1e6 1e-2 1e-5 
-# the three parameters denote: window size; p value threshold for cis-3'aQTLs; p value threshold for trans-3'aQTLs
-
-# boxplot of a significant association in IRF5
-Rscript ./src/QTL_plot.R "chr7_128640188_A_G" "NM_001347928.2|IRF5|chr7|+"
-
-# 3.0 -- prepare input for susieR
-bash ./src/prepare_finemapping_input.sh -w 1000000 -q 0.05 
-# 
-
-# 3.1 -- run susieR for fine-mapping
-bash ./src/Fine_mapping_by_susieR.sh -w 1000000 -p 0.1 -L 10 -V 0.2 -t 8 
-
-# 3.2 -- merge fine mapping results of individual genes
-Rscript ./src/merge_susieR_res.R ./FineMapping aGenes.loc_1000000.txt  
-
-# two output files will be generated: “susieR_res.all_genes.txt” and “susieR_res.stat.txt”
 ```
+#### 2.2  prepare input data for running Dapars2
+```
+bash ./src/prepare_inputs_for_apa_quant.sh -s sample_list.txt -g hg19_refseq_whole_gene.bed -r hg19_refseq_id_to_symbol.txt 
+```
+This shell script will be run with 8 threads in parallel by default, users can change this by option "-t"
+
+Three files will returned: refseq_3utr_annotation.bed, wigFile_and_readDepth.txt, Dapars2_running_configure.txt
+
+
+#### 2.3  run APA quantitative analysis across samples
+```
+# analyze single chromosome
+python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1
+# alternatively, users can analyze all chromosomes with "DaPars2_Multi_Sample_Multi_Chr.py"
+```
+
+#### 2.4  Aggregate Dapars2 results
+```
+cat refseq_3utr_annotation.bed | cut -f 1|sort|uniq |grep -v “MT” > chrList.txt
+Rsript ./src/merge_dapars2_res_by_chr.R Dapars2_out Dapars2 sample_list.txt chrList.txt
+```
+This will generate a final APA quantitative profile "Dapars2_res.all_chromosomes.txt"
+
+#### 2.5  prepare inputs for 3'aQTL mapping
+```
+bash ./src/prepare_inputs_for_3aQTL_mapping.sh -c known_covariates.txt
+```
+Note: option “-c” takes a tab-delimited covariate file (default is “NA” if not possible). An example can be found at https://github.com/3UTR/3aQTL-pipe.
+
+#### 2.6  Perform 3'aQTL mapping
+```
+Rscript ./src/run_3aQTL_mapping.R
+```
+Note: The cis 3’aQTLs “Cis_3aQTL_all_control_gene_exprs.txt” and trans 3’aQTLs “Trans_3aQTL_all_control_gene_exprs.txt” will be output in directory “Matrix_eQTL/”.
+
+#### 2.7  Visualize significant associationsRscript ./src/prepare_input_files_matrixeqtl.R
+```
+Rscript ./src/QTL_plot.R -s “chr7_128640188_A_G” -g “NM_001347928.2|IRF5|chr7|+”
+```
+Note: The first parameter specifies the SNP for visualization. The second one specifies the related transcript. This will generate a publication-ready plot “chr7_128640188_A_G.IRF5.pdf”
+
+#### 2.8  Prepare input files for fine-mapping
+```
+bash ./src/prepare_inputs_for_finemapping.sh
+```
+Note: The shell script requires “3UTR_location.txt”, genetic associations result (e.g. “Cis_3aQTL_all_control_gene_exprs.txt”) that generated in step 5 and step 6, respectively. And genotype data (“Genotype_matrix.txt”) is generated in step 5. It outputs a directory for each significant transcript with “3aQTL.vcf” and “expr.phen”.
+
+#### 2.9   Fine mapping analysis
+```
+bash ./src/run_fine_mapping.sh -t 8 
+# option "-t" specifies the number of threads to be used, default if "1"
+```
+Note: SusieR will generate three files in each transcript directory. One plot describes the independent signals (Figure 2), an R binary file contains the results of susieR fine mapping, and a text file lists all independent signals with the suffix “.pdf”, “.rds”, and “.txt”, respectively. 
+
+#### 3.0  merge fine mapping results of individual genes
+```
+Rscript ./src/merge_finemap_results.R
+```
+
 
 ## Docker image for 3aQTL_pipe
 We have built a docker image in name of "3aqtl_pipe" for the whole pipeline includes all source codes of scripts involved in this pipeline.
