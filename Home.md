@@ -17,8 +17,8 @@ wget -i test_data_genotype.links.txt
 **NOTE:** Users reuse this pipeline in their own dataset should download correct version of reference genome consistent with their RNA-seq data.
 
 ### Prepare the environment
-**1. Download and install python3**
-- [python3](https://repo.anaconda.com/archive/) 
+**1. Download and install [python3](https://repo.anaconda.com/archive/)**
+
 ```
 wget -c https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh
 bash Anaconda3-5.3.0-Linux-x86_64.sh
@@ -47,7 +47,7 @@ R
 # use the following R function to install the latest susieR
 > remote::install_github("stephenslab/susieR")
 ```
-** Alternatively, Users can also use our pipeline through the prebuilt docker container, see the corresponding section below**
+**Alternatively, Users can also use our pipeline through the prebuilt docker container, see the corresponding section below**
 
 ## Quick Start
 
@@ -64,12 +64,7 @@ R
 
 ### 1. Download 3'aQTL_pipe and prepare required data files
 
-#### -- 1. Use git to get a clone of 3aQTL-pipe
-```
-git clone https://github.com/3UTR/3aQTL-pipe.git
-cd 3aQTL_pipe
-```
-#### -- 2. Move/copy the data in above table to 3aQTL_pipe 
+**Move/copy the data in above table to 3aQTL_pipe** 
 If users want to repeat the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcf_list.txt" for the dataset according to the example files we provided in the github repository.
 
 Note: the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
