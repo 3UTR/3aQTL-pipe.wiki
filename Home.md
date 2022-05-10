@@ -137,7 +137,7 @@ Note: The shell script requires “3UTR_location.txt”, genetic associations re
 bash ./src/run_fine_mapping.sh -t 8 
 # option "-t" specifies the number of threads to be used, default if "1"
 ```
-Note: SusieR will generate three files in each transcript directory. One plot describes the independent signals (Figure 2), an R binary file contains the results of susieR fine mapping, and a text file lists all independent signals with the suffix “.pdf”, “.rds”, and “.txt”, respectively. 
+Note: SusieR will generate three files in each transcript directory. One plot describes the independent signals, an R binary file contains the results of susieR fine mapping, and a text file lists all independent signals with the suffix “.pdf”, “.rds”, and “.txt”, respectively. 
 
 #### 3.0  merge fine mapping results of individual genes
 ```
