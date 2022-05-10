@@ -96,7 +96,7 @@ Three files will returned: refseq_3utr_annotation.bed, wigFile_and_readDepth.txt
 # analyze single chromosome
 python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1
 
-# alternatively, users can analyze all chromosomes with "DaPars2_Multi_Sample_Multi_Chr.py"
+# alternatively, users can analyze all chromosomes automatically
 cat refseq_3utr_annotation.bed | cut -f 1|sort|uniq |grep -v “MT” > chrList.txt
 python ./src/DaPars2_Multi_Sample_Multi_Chr.py chrList.txt
 ```
