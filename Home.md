@@ -157,21 +157,31 @@ docker image ls # list all images to see whether "3utr/3aqtl_pipe:miniv4 was rea
 ``` 
 2. Run a docker container from the pulled docker image
 
-Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf", could be two sub directories within "bam_vcf") in local sever and mount this local directory to docker container (setted by option "-v").
+Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf/", could be two sub directories within "bam_vcf") in local sever and mount this local directory to docker container (setted by option "-v"). Create another directory in local host (e.g. "workspace_3aqtl/") to save all results files.
 
 ```
-docker run -it --name="3aqtl_container" -v /PATH/TO/bam_vcf:/home/bam_vcf 3utr/3aqtl_pipe:miniv4 /bin/bash
-# -v option creates volume for directory in local host and it will be map to the directory in container "/home/bam_vcf" (will be created if not exits)
-# the initial location of the container was set to /home and  directory
-ls # list the contents in current location,you will see a "3aQTL_pipe" directory and a "bam_vcf" directory
+docker run -it --name="3aqtl_container" -v /PATH/TO/bam_vcf:/home/bam_vcf -v /PATH/TO/workspace_3aqtl:/home/worksapce 3utr/3aqtl_pipe:miniv4 /bin/bash
+# -v option creates volume for directory in local host and it will be map to the directory in container "/home/bam_vcf" (will be created if not exits).
+# The purpose of creating a volume for "workspace_3aqtl" is to save the running results in the container, the data in this directory will be Synchronous between local host and the container
+# the initial location of the container was set to /home
+ls # list the contents in current location,you will see a "3aQTL_pipe" directory, "workspace" directory and a "bam_vcf" directory
+cp -r ./3aQTL_pipe/src ./workspace/
+cp ./3aQTL_pipe/known_covariates.txt ./workspace # copy the known covariates of the test dataset to workspace
+cd ./workspace # change the directory to workspace
 ```
-*Users will see a "3aQTL_pipe" directory and a "bam_vcf" directory in the container. Change directory to workspace by "cd 3aQTL_pipe"*
-> "3aQTL_pipe" contains all source codes of 3'aQTL pipeline
 
-3. Create a "sample_list.txt" and "vcf_list.txt" in "3aQTL_pipe" directory
+3. Create a "sample_list.txt" and "vcf_list.txt" in "./workspace" directory
 
 The two files contains samples and corresponding location of bam files, and location of vcf files,
 therefore they should be created after run a container.
+
+**An example of "sample_list.txt":
+
+<img width="532" alt="image" src="https://user-images.githubusercontent.com/30954983/167576055-602a4043-d137-482f-af4d-d7091432cb59.png">
+
+**An example of "vcf_list.txt":
+
+<img width="832" alt="image" src="https://user-images.githubusercontent.com/30954983/167576182-cb70cbc7-acac-4edd-a5f7-ce1b57350822.png">
 
 Here is an example way to do this:
 ```
