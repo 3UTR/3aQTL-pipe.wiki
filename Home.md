@@ -47,7 +47,7 @@ R
 # use the following R function to install the latest susieR
 > remote::install_github("stephenslab/susieR")
 ```
-**Alternatively, Users can also use our pipeline through the prebuilt docker container, see the corresponding section below**
+**Alternatively, Users can also use our pipeline through the prebuilt docker container, see the corresponding section below.**
 
 ## Quick Start
 
@@ -64,10 +64,10 @@ R
 
 ### 1. Download 3'aQTL_pipe and prepare required data files
 
-**Move/copy the data in above table to 3aQTL_pipe** 
+**Move/copy the data in above table to "./3aQTL_pipe/"** 
 If users want to repeat the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcf_list.txt" for the dataset according to the example files we provided in the github repository.
 
-Note: the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
+**Note:** the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
 
 For example:
 
@@ -109,7 +109,7 @@ This will generate a final APA quantitative profile "Dapars2_res.all_chromosomes
 ```
 bash ./src/prepare_inputs_for_3aQTL_mapping.sh -c known_covariates.txt
 ```
-Note: option “-c” takes a tab-delimited covariate file (default is “NA” if not possible). An example can be found at https://github.com/3UTR/3aQTL-pipe.
+Note: option “-c” takes a tab-delimited covariate file (default is “NA” if not available). An example can be found at https://github.com/3UTR/3aQTL-pipe.
 
 #### 2.6  Perform 3'aQTL mapping
 ```
