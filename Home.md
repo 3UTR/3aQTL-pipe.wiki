@@ -191,7 +191,7 @@ Here is an example way to do this:
 #we assume the bam files and vcf files are located in the directory "bam_vcf" in the container initial location, if not you need to change 
 # the location in commands below
 
-cd 3aQTL_pipe
+cd workspace
 for i in `ls ../bam_vcf/*.bam`;do sample=${i##*/};sample=${sample%%.*};echo -e "$sample\t$i";done > sample_list.txt
 ls ../bam_vcf/*.vcf* > vcf_list.txt
 ```
