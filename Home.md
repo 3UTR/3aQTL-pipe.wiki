@@ -105,7 +105,8 @@ python ./src/DaPars2_Multi_Sample_Multi_Chr.py Dapars2_running_configure.txt chr
 ```
 Rscript ./src/merge_apa_quant_res_by_chr.R -c chrList.txt
 ```
-This will generate a final APA quantitative profile "Dapars2_res.all_chromosomes.txt"
+This will generate a final APA quantitative profile "Dapars2_res.all_chromosomes.txt" by default. For
+more options please check with option "-h".
 
 #### 2.5  prepare inputs for 3'aQTL mapping
 ```
