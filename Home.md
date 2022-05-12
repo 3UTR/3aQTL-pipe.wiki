@@ -103,7 +103,6 @@ python ./src/DaPars2_Multi_Sample_Multi_Chr.py chrList.txt
 
 #### 2.4  Aggregate Dapars2 results
 ```
-cat refseq_3utr_annotation.bed | cut -f 1|sort|uniq |grep -v “MT” > chrList.txt
 Rsript ./src/merge_dapars2_res_by_chr.R Dapars2_out Dapars2 sample_list.txt chrList.txt
 ```
 This will generate a final APA quantitative profile "Dapars2_res.all_chromosomes.txt"
