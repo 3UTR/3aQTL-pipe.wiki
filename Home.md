@@ -163,7 +163,7 @@ docker image ls # list all images to see whether "3utr/3aqtl_pipe:miniv4 was rea
 Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf/", could be two sub directories within "bam_vcf") in local sever and mount this local directory to docker container (setted by option "-v"). Create another directory in local host (e.g. "workspace_3aqtl/") to save all results files.
 
 ```
-docker run -it --name="3aqtl_container" -v /PATH/TO/bam_vcf:/home/bam_vcf -v /PATH/TO/workspace_3aqtl:/home/worksapce 3utr/3aqtl_pipe:miniv4 /bin/bash
+docker run -it --name="3aqtl_container" -v /PATH/TO/bam_vcf:/home/bam_vcf -v /PATH/TO/workspace_3aqtl:/home/worksapce/3aqtl_pipe:miniv4 /bin/bash
 # -v option creates volume for directory in local host and it will be map to the directory in container "/home/bam_vcf" (will be created if not exits).
 # The purpose of creating a volume for "workspace_3aqtl" is to save the running results in the container, the data in this directory will be Synchronous between local host and the container
 # the initial location of the container was set to /home
