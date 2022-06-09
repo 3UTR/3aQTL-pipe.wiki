@@ -62,9 +62,9 @@ R
 | A text file contains VCF file(s) | vcf_list.txt |
 | A tab-delimited text file contains known covariates, e.g. gender (optional)| known_covariates.txt |
 
-### 1. Download 3'aQTL_pipe and prepare required data files
+### 1. Download 3aQTL-pipe and prepare required data files
 
-**Move/copy the data in above table to "./3aQTL_pipe/"** 
+**Move/copy the data in above table to "./3aQTL-pipe/"** 
 If users want to repeat the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcf_list.txt" for the dataset according to the example files we provided in the github repository.
 
 **Note:** the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
@@ -80,7 +80,7 @@ sample1_id  /path/to/bam/sample1_id.bam # change "/path/to/bam/" to the location
 
 #### 2.1  change directory to 3aQTL_pipe
 ```
-cd 3aQTL_pipe
+cd 3aQTL-pipe
 ```
 #### 2.2  prepare input data for running Dapars2
 ```
@@ -145,7 +145,7 @@ Rscript ./src/merge_finemap_results.R
 ```
 
 
-## Docker image for 3aQTL_pipe
+## Docker image for 3aQTL-pipe
 We have built a docker image in name of "3aqtl_pipe" for the whole pipeline includes all source codes of scripts involved in this pipeline.
 The docker image "3aqtl_pipe" has been pushed into [Docker hub](https://hub.docker.com/r/3utr/3aqtl_pipe/tags), users can pull down and run a new container from this image and use the pipeline through the created container. 
 
