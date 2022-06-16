@@ -12,7 +12,15 @@ wget -i test_data_RNA.links.txt
 wget -i test_data_genotype.links.txt
 ```
 
-* Refseq gene annotation file (hg19_refseq_whole_gene.bed) and refseq transcript id map to gene symbol (hg19_refseq_id_to_symbol.txt) both files can be downloaded from [UCSC table browser](https://genome.ucsc.edu/cgi-bin/hgTables).
+* Refseq gene annotation file (hg19_refseq_whole_gene.bed) and refseq transcript id map to gene symbol (hg19_refseq_id_to_symbol.txt) both files can be downloaded from [UCSC table browser](https://genome.ucsc.edu/cgi-bin/hgTables) follow the instructions shown in the figure below.
+
+<img width="617" alt="image" src="https://user-images.githubusercontent.com/30954983/174078252-5bcfbf69-4c65-48bc-91c6-5c053e6e27c0.png">
+
+* choose species in box 1
+* choose reference genome version in box 2
+* select "Genes and Gene Predictions", NCBI RefSeq", and "RefSeq All" in box 3
+* choose "BED" in box 4
+* check "name" in box 5 and "name2" in box 6
 
 **NOTE:** <u>3aQTL-pipe is not limited to human reference genome hg19, but also open to other human reference genomes and reference genomes of other species. The important thing is, the reference genome annotation used should be consistent with the one used in generating RNA-seq bam files.</u>
 
