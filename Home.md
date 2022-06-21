@@ -23,7 +23,7 @@ wget -i test_data_genotype.links.txt
 * check "name" in **box 5**
 * "name2" in **box 6**
 
-**NOTE:** <u>3aQTL-pipe is not limited to human reference genome hg19, but also open to other human reference genomes and reference genomes of other species. The important thing is, the reference genome annotation used should be consistent with the one used in generating RNA-seq bam files.</u>
+**NOTE:** <u>3aQTL-pipe is not limited to human reference genome hg19, but also open to other human reference genomes and reference genomes of other species. If users choose other version of genomes, please replace the choosed species in **red box 1** and assembly version in **red box 2**. The important thing is, the reference genome annotation used should be consistent with the one used in generating RNA-seq bam files.</u>
 
 
 
